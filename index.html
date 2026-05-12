@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoMelancia - Estufa Inteligente</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <header>
+    <h1>🍉 EcoMelancia</h1>
+    <p>Agro forte, futuro sustentável</p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Estufa Inteligente de Melancias</h2>
+
+      <p>
+        Descubra como produzir mais melancias
+        economizando água e protegendo o meio ambiente.
+      </p>
+    </div>
+  </section>
+
+  <section class="simulador">
+
+    <h2>🌱 Simulador da Estufa</h2>
+
+    <div class="inputs">
+
+      <div class="campo">
+        <label>Quantidade de mudas</label>
+        <input type="number" id="mudas" value="100">
+      </div>
+
+      <div class="campo">
+        <label>Quantidade de água (litros)</label>
+        <input type="number" id="agua" value="500">
+      </div>
+
+      <div class="campo">
+        <label>Temperatura (°C)</label>
+        <input type="number" id="temperatura" value="26">
+      </div>
+
+      <div class="campo">
+        <label>Preço da melancia (R$)</label>
+        <input type="number" id="preco" value="20">
+      </div>
+
+    </div>
+
+    <button onclick="calcular()">
+      Calcular Produção
+    </button>
+
+    <div class="resultado">
+
+      <h3>📊 Resultado</h3>
+
+      <p id="producao">Produção: 0</p>
+
+      <p id="lucro">Lucro: R$ 0</p>
+
+      <p id="sustentabilidade">
+        Sustentabilidade: -
+      </p>
+
+    </div>
+
+  </section>
+
+  <section class="dicas">
+
+    <h2>🌎 Dicas Sustentáveis</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>💧 Economia de Água</h3>
+        <p>
+          Utilize irrigação por gotejamento para reduzir desperdícios.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>☀ Energia Solar</h3>
+        <p>
+          Use placas solares para alimentar a estufa.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🌱 Compostagem</h3>
+        <p>
+          Reaproveite resíduos orgânicos como adubo natural.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>
+      Projeto desenvolvido para o Concurso Agrinho 2026 🍉
+    </p>
+  </footer>
+
+  <script>
+
+    function calcular() {
+
+      let mudas =
+        Number(document.getElementById("mudas").value);
+
+      let agua =
+        Number(document.getElementById("agua").value);
+
+      let temperatura =
+        Number(document.getElementById("temperatura").value);
+
+      let preco =
+        Number(document.getElementById("preco").value);
+
+      let producao = mudas * 2;
+
+      if (temperatura >= 24 && temperatura <= 30) {
+        producao += producao * 0.15;
+      }
+
+      if (agua < 300) {
+        producao -= producao * 0.10;
+      }
+
+      let lucro = producao * preco;
+
+      let sustentabilidade = "";
+
+      if (agua <= 500) {
+        sustentabilidade = "🟢 Excelente";
+      } else if (agua <= 800) {
+        sustentabilidade = "🟡 Média";
+      } else {
+        sustentabilidade = "🔴 Baixa";
+      }
+
+      document.getElementById("producao").innerHTML =
+        "Produção estimada: " + Math.floor(producao) + " melancias";
+
+      document.getElementById("lucro").innerHTML =
+        "Lucro estimado: R$ " + lucro.toFixed(2);
+
+      document.getElementById("sustentabilidade").innerHTML =
+        "Sustentabilidade: " + sustentabilidade;
+
+    }
+
+  </script>
+
+</body>
+</html>
