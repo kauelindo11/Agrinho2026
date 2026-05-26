@@ -6,21 +6,21 @@
   <title>EcoMelancia - Estufa Inteligente</title>
 
   <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
 
   <header>
     <h1>🍉 EcoMelancia</h1>
     <p>Agro forte, futuro sustentável</p>
+    <p class="site-author">Kaue Teles Bonitão</p>
   </header>
 
   <section class="hero">
     <div class="hero-text">
-      <h2>Estufa Inteligente de Melancias</h2>
+      <h2>Estufa Inteligente de Melâncias</h2>
 
       <p>
-        Descubra como produzir mais melancias
+        Descubra como produzir mais melâncias
         economizando água e protegendo o meio ambiente.
       </p>
     </div>
@@ -48,7 +48,7 @@
       </div>
 
       <div class="campo">
-        <label>Preço da melancia (R$)</label>
+        <label>Preço da melância (R$)</label>
         <input type="number" id="preco" value="20">
       </div>
 
@@ -105,6 +105,28 @@
 
   </section>
 
+  <section class="game">
+    <h2>🎮 Jogo: Colha as Melâncias</h2>
+    <p>
+      Clique nas melâncias antes do tempo acabar para somar pontos e aprender sobre sustentabilidade.
+    </p>
+
+    <div class="game-panel">
+      <div class="game-info">
+        <p>Pontuação: <span id="score">0</span></p>
+        <p>Tempo: <span id="timer">30</span>s</p>
+      </div>
+
+      <button id="start-game">Iniciar Jogo</button>
+
+      <div class="game-field" id="game-field">
+        <button class="fruit" id="fruit" aria-label="Melância">🍉</button>
+      </div>
+
+      <p class="game-message" id="game-message">Clique em iniciar para jogar!</p>
+    </div>
+  </section>
+
   <footer>
     <p>
       Projeto desenvolvido para o Concurso Agrinho 2026 🍉
@@ -112,20 +134,11 @@
   </footer>
 
   <script>
-
     function calcular() {
-
-      let mudas =
-        Number(document.getElementById("mudas").value);
-
-      let agua =
-        Number(document.getElementById("agua").value);
-
-      let temperatura =
-        Number(document.getElementById("temperatura").value);
-
-      let preco =
-        Number(document.getElementById("preco").value);
+      let mudas = Number(document.getElementById("mudas").value);
+      let agua = Number(document.getElementById("agua").value);
+      let temperatura = Number(document.getElementById("temperatura").value);
+      let preco = Number(document.getElementById("preco").value);
 
       let producao = mudas * 2;
 
@@ -138,7 +151,6 @@
       }
 
       let lucro = producao * preco;
-
       let sustentabilidade = "";
 
       if (agua <= 500) {
@@ -150,17 +162,14 @@
       }
 
       document.getElementById("producao").innerHTML =
-        "Produção estimada: " + Math.floor(producao) + " melancias";
-
+        "Produção estimada: " + Math.floor(producao) + " melâncias";
       document.getElementById("lucro").innerHTML =
         "Lucro estimado: R$ " + lucro.toFixed(2);
-
       document.getElementById("sustentabilidade").innerHTML =
         "Sustentabilidade: " + sustentabilidade;
-
     }
-
   </script>
 
+  <script src="script.js"></script>
 </body>
 </html>
